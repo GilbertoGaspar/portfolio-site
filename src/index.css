@@ -257,24 +257,71 @@ button {
 
 .hero-art {
   position: absolute;
-  inset: 0;
+  inset: -14px;
   background-position: right center;
   background-size: cover;
   background-repeat: no-repeat;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.03);
+  transition: transform 0.35s var(--ease);
+  will-change: transform;
   z-index: 0;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-mode='night'] .hero-glow {
+  background: radial-gradient(
+    520px 340px at 78% 58%,
+    rgba(233, 166, 74, 0.22),
+    transparent 68%
+  );
+  animation: cityGlow 5.5s ease-in-out infinite alternate;
+}
+
+[data-mode='day'] .hero-glow {
+  background: radial-gradient(
+    520px 320px at 80% 30%,
+    rgba(246, 189, 53, 0.16),
+    transparent 70%
+  );
+  animation: cityGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes cityGlow {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
   background: var(--hero-scrim);
-  z-index: 1;
+  z-index: 3;
 }
 
 @media (max-width: 719px) {
   .hero-art {
     background-position: 72% center;
     opacity: 0.55;
+    transform: scale(1.02);
   }
   [data-mode='night'] .hero-scrim {
     background:
@@ -288,7 +335,7 @@ button {
 
 .hero .wrap {
   position: relative;
-  z-index: 2;
+  z-index: 4;
 }
 
 .eyebrow {
@@ -736,6 +783,12 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hero-art {
+    transform: none !important;
+  }
+  .hero-glow {
+    animation: none !important;
   }
   *,
   *::before,
