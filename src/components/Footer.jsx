@@ -1,53 +1,66 @@
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import { FaGithubSquare, FaLinkedin } from 'react-icons/fa';
-import { ImMail } from 'react-icons/im';
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 
-function Footer({ owner, socials }) {
+export default function Footer({ profile, onCopyEmail }) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className='mt-5'>
-      <Container fluid={true}>
-        <Row className='border-top justify-content-between align-items-center p-3'>
-          <Col className='p-0' md='auto' sm={12}>
-            {owner}{' '}
+    <section className='contact-sec' id='contact'>
+      <div className='wrap'>
+        <div className='sec-k'>03 // CONTACT</div>
+        <h2 className='contact-h2'>
+          Let&apos;s build something <em>great.</em>
+        </h2>
+        <p className='hero-lead'>
+          Open to impactful software engineering roles and collaborations. Reach out
+          directly by email or connect on GitHub and LinkedIn.
+        </p>
+
+        <div className='actions'>
+          <button type='button' className='btn-p' onClick={onCopyEmail}>
+            Copy {profile.socials.email}
+          </button>
+          <a
+            className='btn-s'
+            href={`mailto:${profile.socials.email}`}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            Open mail client ↗
+          </a>
+        </div>
+
+        <footer className='footer-bar'>
+          <span className='footer-copy'>
+            © {currentYear} {profile.owner}. All rights reserved.
+          </span>
+          <div className='foot-links'>
             <a
-              className='footer__link'
-              href={socials.github}
+              href={`mailto:${profile.socials.email}`}
               target='_blank'
               rel='noopener noreferrer'
-              aria-label='GitHub'
             >
-              <FaGithubSquare size='1.5rem' />
-            </a>{' '}
-            <a
-              className='footer__link'
-              href={socials.linkedin}
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label='LinkedIn'
-            >
-              <FaLinkedin size='1.5rem' />
-            </a>{' '}
-            <a
-              className='footer__link'
-              href={`mailto:${socials.email}`}
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label='Email'
-            >
-              <ImMail size='1.4rem' />
+              <FaEnvelope size={13} aria-hidden='true' />
+              EMAIL ↗
             </a>
-          </Col>
-          <Col className='p-0 d-flex justify-content-md-end mt-2 mt-md-0' md='auto' sm={12}>
-            Copyright © {currentYear} - {owner}. All Rights Reserved.
-          </Col>
-        </Row>
-      </Container>
-    </footer>
+            <a
+              href={profile.socials.github}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              <FaGithub size={14} aria-hidden='true' />
+              GITHUB ↗
+            </a>
+            <a
+              href={profile.socials.linkedin}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              <FaLinkedin size={14} aria-hidden='true' />
+              LINKEDIN ↗
+            </a>
+          </div>
+        </footer>
+      </div>
+    </section>
   );
 }
-
-export default Footer;
