@@ -43,10 +43,8 @@ export default function Hero({ profile, mode, onCopyEmail }) {
           <div>
             <p className='hero-lead'>
               I&apos;m <strong>{profile.owner}</strong> — an AI-native full-stack
-              software engineer building end-to-end, scalable software. I combine{' '}
-              <strong>React, Next.js, TypeScript, Python, Rust, and AWS</strong>{' '}
-              with <strong>AI-native workflows</strong> to ship reliable systems at
-              speed.
+              engineer building fast, scalable software end to end, from modern web
+              interfaces to cloud-backed systems.
             </p>
             <div className='actions'>
               <a href='#work' className='btn-p'>
