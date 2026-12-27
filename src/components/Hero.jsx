@@ -77,10 +77,8 @@ export default function Hero({ profile, mode, onCopyEmail }) {
               <strong>{profile.coreStack}</strong>
             </div>
             <div className='nyc-row'>
-              <span>Scene</span>
-              <strong>
-                {mode === 'day' ? 'NYC Morning (Pixel Art)' : 'NYC Night (Pixel Art)'}
-              </strong>
+              <span>Focus</span>
+              <strong>{profile.focus}</strong>
             </div>
             <div className='nyc-row'>
               <span>Status</span>

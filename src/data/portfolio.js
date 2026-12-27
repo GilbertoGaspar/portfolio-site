@@ -9,6 +9,7 @@ export const PROFILE = {
   owner: 'Gilberto Gaspar',
   role: 'AI-Native Software Engineer',
   coreStack: 'React · Next.js · TypeScript',
+  focus: 'Scalable UI & AI Workflows',
   status: 'Open to Opportunities',
   socials: {
     github: 'https://github.com/GilbertoGaspar',
