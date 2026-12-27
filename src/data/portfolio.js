@@ -8,8 +8,8 @@ import bgDay from '../assets/images/bg-ny-pixel-day.jpg';
 export const PROFILE = {
   owner: 'Gilberto Gaspar',
   role: 'AI-Native Software Engineer',
-  coreStack: 'React · Next.js · TypeScript',
-  focus: 'Scalable UI & AI Workflows',
+  coreStack: 'React · TypeScript · Python · Rust · AWS',
+  focus: 'Full-Stack Systems & AI on AWS',
   status: 'Open to Opportunities',
   socials: {
     github: 'https://github.com/GilbertoGaspar',
@@ -75,21 +75,21 @@ export const PROJECTS = [
 
 export const CAPABILITIES = [
   {
-    num: '01 // FRONTEND',
-    title: 'React & Next.js Systems',
+    num: '01 // FULL-STACK & SYSTEMS',
+    title: 'End-to-End Architecture',
     description:
-      'Scalable component architectures, crisp routing, predictable state flows, and fast modern Vite/Next.js builds.',
+      'Modern React & Next.js interfaces backed by Python and Rust services, clean APIs, and scalable data flows.',
   },
   {
-    num: '02 // AI-NATIVE',
-    title: 'AI-Accelerated Delivery',
+    num: '02 // AI & CLOUD',
+    title: 'AI-Native Systems on AWS',
     description:
-      'Combining strong engineering judgment with modern agentic tooling to iterate rapidly without sacrificing maintainability.',
+      'Designing and shipping AI-powered features, agentic workflows, and resilient cloud infrastructure on AWS.',
   },
   {
-    num: '03 // ACCESSIBILITY',
-    title: 'Human-Centered UX',
+    num: '03 // PRODUCT CRAFT',
+    title: 'Performance & Accessibility',
     description:
-      'Responsive layouts, WCAG contrast, full keyboard navigation, and tactile micro-interactions across desktop and mobile.',
+      'Fast, responsive, accessible user experiences backed by maintainable engineering across the full stack.',
   },
 ];
