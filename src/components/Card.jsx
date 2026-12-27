@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 
 import CardInfo from './CardInfo';
@@ -15,7 +14,7 @@ export default function Card({ item, click }) {
       <img
         className='g-card-image'
         src={item.imgSrc}
-        alt={item.imgSrc}
+        alt={item.title}
         onClick={() => click(item.id)}
       />
       {item.selected && (

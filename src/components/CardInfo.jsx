@@ -1,6 +1,6 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { useSpring, animated } from 'react-spring';
+import { motion } from 'framer-motion';
+import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
 
 export default function CardInfo({
   title,
@@ -11,35 +11,42 @@ export default function CardInfo({
   subLinkText,
   isWithInSite = false,
 }) {
-  const style = useSpring({ opacity: 1, from: { opacity: 0 } });
   return (
-    <animated.div className='g-card-info' style={style}>
+    <motion.div
+      className='g-card-info'
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+    >
       <p className='g-card-title'>{title}</p>
       <p className='g-card-sub-title'>{subTitle}</p>
       {isWithInSite ? (
-        <Link className='mr-2' to={link}>
-          <i className='fas fa-external-link-alt'></i> {linkText}
+        <Link className='me-2' to={link}>
+          <FaExternalLinkAlt className='me-1' />
+          {linkText}
         </Link>
       ) : (
         <a
-          className='mr-2'
+          className='me-2'
           href={link}
           target='_blank'
           rel='noopener noreferrer'
         >
-          <i className='fas fa-external-link-alt'></i> {linkText}
+          <FaExternalLinkAlt className='me-1' />
+          {linkText}
         </a>
       )}{' '}
       {subLink && (
         <a
-          className='mr-2'
+          className='me-2'
           href={subLink}
           target='_blank'
           rel='noopener noreferrer'
         >
-          <i className='fab fa-github'></i> {subLinkText}
+          <FaGithub className='me-1' />
+          {subLinkText}
         </a>
       )}
-    </animated.div>
+    </motion.div>
   );
 }
