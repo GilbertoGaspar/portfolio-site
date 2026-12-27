@@ -57,9 +57,9 @@ export default function Hero({ profile, mode, onCopyEmail }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
         >
-          Be <em>relentless.</em>
+          Engineering <em>modern</em>
           <br />
-          Ship software that lasts.
+          software, end to end.
         </motion.h1>
 
         <motion.div
